@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maratona Arquitetura Limpa — Leitura & 7 Desafios em Python</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Inter e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .hero-grid {
+      background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.14) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .dark .hero-grid {
+      background-image: radial-gradient(circle at 1px 1px, rgba(96, 165, 250, 0.1) 1px, transparent 0);
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
+
+  <!-- 1. Header / Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#sobre" class="flex items-center gap-2.5 font-extrabold text-slate-900 dark:text-white tracking-tight text-sm sm:text-base shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-sm shadow-sm">📘</span>
+        <span>Maratona <span class="text-blue-600 dark:text-blue-400">Arquitetura Limpa</span></span>
+      </a>
+
+      <!-- Links Âncora -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#sobre" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Sobre</a>
+        <a href="#regras" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Regras</a>
+        <a href="#cronograma" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Cronograma</a>
+        <a href="#desafios" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Desafios</a>
+        <a href="#portfolio" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Portfólio</a>
+      </div>
+
+      <!-- Botão Tema Claro/Escuro -->
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Alternar tema claro e escuro"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer shrink-0"
+      >
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label" class="hidden sm:inline">Escuro</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section id="sobre" class="hero-grid border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/70 mb-6 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Dezembro de 2026 até o 1º semestre de 2027 · Aberta e gratuita</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-tight">
+          Maratona de Leitura Técnica:
+          <span class="block mt-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-500 bg-clip-text text-transparent">
+            Arquitetura Limpa
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Vamos ler <strong>Arquitetura Limpa</strong>, de <strong>Robert C. Martin</strong>, em um ritmo leve e constante de dezembro de 2026 até o primeiro semestre de 2027 — transformando a teoria em <strong>7 microdesafios práticos em Python</strong> para o seu portfólio no GitHub.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <a
+            href="#desafios"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20 transition"
+          >
+            <span>Explorar os 7 Desafios</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="#regras"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold bg-white hover:bg-slate-100 text-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 shadow-sm transition"
+          >
+            <span>Como Funciona</span>
+          </a>
+        </div>
+
+        <!-- Cards de Estatísticas -->
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-4xl mx-auto">
+          <div class="bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+            <p class="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400">~432</p>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">páginas</p>
+          </div>
+          <div class="bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+            <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">6</p>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Partes do Livro</p>
+          </div>
+          <div class="bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">7</p>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Desafios Práticos</p>
+          </div>
+          <div class="bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+            <p class="text-2xl sm:text-3xl font-extrabold text-sky-600 dark:text-sky-400">10–15</p>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">págs/dia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Seção Como Funciona / Regras -->
+    <section id="regras" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Ritmo sustentável</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Como Funciona & Regras
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Um combinado simples para ler o livro inteiro sem atropelar o trabalho, a faculdade ou o descanso.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg mb-4">⏱️</div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Ritmo diário</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <strong>10 a 15 páginas</strong> de segunda a sexta (~20–25 min por dia).
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg mb-4">🌿</div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Fins de semana livres</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Sábado e domingo ficam livres para descanso, código ou recuperar atrasos.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg mb-4">🤝</div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Sem dobrar a meta</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Se atrasar um dia, não tente compensar dobrando — apenas retome de onde parou.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg mb-4">✅</div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Checkpoints claros</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Marque seu avanço a cada <strong>~50 páginas</strong> ou ao finalizar cada parte do livro.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card Descrição Pronta para o App Maratona (<= 200 caracteres) -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-blue-950/40 border border-blue-200/80 dark:border-blue-900/60 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              <span>Pronto para o app Maratona</span>
+              <span class="font-mono font-normal text-slate-500 dark:text-slate-400">(157 / 200 caracteres)</span>
+            </div>
+            <p id="app-description" class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+              Maratona de leitura de Arquitetura Limpa (~432 págs) de dez/2026 a 2027. Ritmo leve e constante com 7 desafios práticos em Python para montar portfólio no GitHub.
+            </p>
+          </div>
+          <button
+            id="copy-desc-btn"
+            type="button"
+            class="self-start sm:self-center inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span>Copiar descrição</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mapa de Leitura (Partes I a VI) -->
+    <section id="cronograma" class="bg-white/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Visão geral do livro</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Mapa de Leitura (Partes I a VI)
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Onde entram apenas leitura e anotações e onde colocamos a mão no código com Python.
+          </p>
+        </div>
+
+        <div class="relative border-l-2 border-blue-200 dark:border-slate-800 ml-4 sm:ml-6 space-y-6">
+          <!-- Partes I e II -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Partes I e II <span class="font-normal text-slate-500 dark:text-slate-400 text-sm">(Cap. 1–6 | ~p. 1–57)</span></h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Leitura e anotações</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Fundamentos e Paradigmas (design vs. arquitetura, programação estruturada, OO e funcional).</p>
+            </div>
+          </div>
+
+          <!-- Parte III -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900/60 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Parte III <span class="font-normal text-slate-500 dark:text-slate-400 text-sm">(Cap. 7–11 | ~p. 58–92)</span></h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70">5 microdesafios</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Princípios <strong>SOLID</strong>: SRP, OCP, LSP, ISP e DIP aplicados em Python.</p>
+            </div>
+          </div>
+
+          <!-- Parte IV -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Parte IV <span class="font-normal text-slate-500 dark:text-slate-400 text-sm">(Cap. 12–14)</span></h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Leitura e anotações</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Coesão e acoplamento de componentes.</p>
+            </div>
+          </div>
+
+          <!-- Parte V -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/60 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Parte V <span class="font-normal text-slate-500 dark:text-slate-400 text-sm">(Cap. 15–29)</span></h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">Desafio AL-ARC</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Fronteiras, Casos de Uso e <strong>Regra da Dependência</strong>.</p>
+            </div>
+          </div>
+
+          <!-- Parte VI -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900/60 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Parte VI <span class="font-normal text-slate-500 dark:text-slate-400 text-sm">(Cap. 30–34)</span></h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">Desafio AL-DET</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Banco de dados, web e frameworks como detalhes (plugins intercambiáveis).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Os 7 Desafios Práticos em Python -->
+    <section id="desafios" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Mão na massa</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Os 7 Desafios Práticos em Python
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Microdesafios focados e rápidos de implementar, com títulos curtos (≤ 60 caracteres) prontos para copiar para o app Maratona.
+        </p>
+      </div>
+
+      <!-- Filtros Interativos -->
+      <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2 mb-10" role="tablist" aria-label="Filtrar desafios">
+        <button
+          type="button"
+          data-filter="all"
+          class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-blue-600 text-white shadow-sm"
+        >
+          Todos (7)
+        </button>
+        <button
+          type="button"
+          data-filter="solid"
+          class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+        >
+          SOLID (5)
+        </button>
+        <button
+          type="button"
+          data-filter="arch"
+          class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+        >
+          Arquitetura & Detalhes (2)
+        </button>
+      </div>
+
+      <!-- Grid de Cards (Renderizado via JS) -->
+      <div id="challenges-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Inserido dinamicamente -->
+      </div>
+    </section>
+
+    <!-- 6. Portfólio no GitHub -->
+    <section id="portfolio" class="bg-white/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Mostre o que aprendeu</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Portfólio no GitHub
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Organize os 7 desafios em um único repositório com testes unitários e um README curto em cada pasta.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Estrutura de Pastas -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white">Estrutura de pastas enxuta</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Rode todos os testes com <code class="font-mono">python -m unittest</code></p>
+              </div>
+              <button
+                type="button"
+                data-copy-target="folder-structure"
+                class="copy-block-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition cursor-pointer shrink-0"
+              >
+                Copiar estrutura
+              </button>
+            </div>
+            <pre id="folder-structure" class="flex-1 bg-slate-950 text-slate-100 rounded-2xl p-4 sm:p-5 text-xs font-mono leading-relaxed overflow-x-auto border border-slate-800">clean-architecture-lab/
+├── README.md
+├── al_srp/
+│   ├── src/
+│   └── tests/
+├── al_ocp/
+│   ├── src/
+│   └── tests/
+├── al_lsp/
+│   ├── src/
+│   └── tests/
+├── al_isp/
+│   ├── src/
+│   └── tests/
+├── al_dip/
+│   ├── src/
+│   └── tests/
+├── al_arc/
+│   ├── domain/
+│   ├── use_cases/
+│   ├── adapters/
+│   └── tests/
+└── al_det/
+    ├── domain/
+    ├── use_cases/
+    ├── adapters/
+    └── tests/</pre>
+          </div>
+
+          <!-- Template de README.md -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white">Modelo curto de README.md</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Reutilize em cada um dos 7 desafios</p>
+              </div>
+              <button
+                type="button"
+                data-copy-target="readme-template"
+                class="copy-block-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer shrink-0"
+              >
+                Copiar README
+              </button>
+            </div>
+            <pre id="readme-template" class="flex-1 bg-slate-950 text-slate-100 rounded-2xl p-4 sm:p-5 text-xs font-mono leading-relaxed overflow-x-auto border border-slate-800"># [Código] — Nome do Desafio
+
+- **Livro / Parte:** Arquitetura Limpa — Parte X
+- **Base sugerida:** Lab Edube PCPP1 / Python puro
+- **Objetivo:** 1 frase explicando o princípio aplicado.
+
+## O que foi implementado
+- Resumo curto da decisão de design (antes vs. depois).
+- Qual classe ou camada ficou protegida contra mudanças.
+
+## Como rodar os testes
+python -m unittest discover -s tests
+
+## O que aprendi
+- 1 ou 2 pontos diretos sobre o que funcionou na prática.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer Simples e Acolhedor -->
+  <footer class="bg-white dark:bg-slate-900/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center space-y-4">
+      <p class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+        Maratona comunitária, gratuita e aberta para você participar no seu próprio ritmo.
+      </p>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        Focada em <strong>Arquitetura Limpa</strong>, de Robert C. Martin (~432 páginas) · Dezembro de 2026 a 2027.
+      </p>
+      <div class="pt-2">
+        <a
+          href="#sobre"
+          class="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition"
+        >
+          ↑ Voltar ao topo
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Discreto de Confirmação -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xl flex items-center gap-2"
+  >
+    <span class="text-emerald-400 dark:text-emerald-600">✓</span>
+    <span id="toast-message">Copiado!</span>
+  </div>
+
+  <script>
+    const APP_DESCRIPTION = 'Maratona de leitura de Arquitetura Limpa (~432 págs) de dez/2026 a 2027. Ritmo leve e constante com 7 desafios práticos em Python para montar portfólio no GitHub.';
+
+    // Os 7 desafios exatos
+    const CHALLENGES = [
+      {
+        code: 'AL-SRP',
+        group: 'solid',
+        title: 'AL-SRP: Separar validação e relatório em classes',
+        part: 'Parte III (SRP)',
+        base: 'OOP / File Processing (PCPP1)',
+        objective: 'Quebrar uma classe que valida, formata e salva dados em classes com uma única responsabilidade.',
+        readme: 'O que cada classe faz e por que mudar o formato do relatório não quebra a validação.'
+      },
+      {
+        code: 'AL-OCP',
+        group: 'solid',
+        title: 'AL-OCP: Estender TimeInterval sem alterar a base',
+        part: 'Parte III (OCP)',
+        base: 'Edube PCPP1 2.1.1 (TimeInterval) e 2.4.1 (Decorators)',
+        objective: 'Manter a classe base fechada para modificação e estender com subclasse ou decorator.',
+        readme: 'Qual código ficou fechado para edição e qual nova classe ou decorator estendeu o comportamento.'
+      },
+      {
+        code: 'AL-LSP',
+        group: 'solid',
+        title: 'AL-LSP: Trocar subclasses mantendo o contrato',
+        part: 'Parte III (LSP)',
+        base: 'Edube PCPP1 2.1.1 e 2.2.1.6',
+        objective: 'Garantir que qualquer subclasse possa substituir a classe base nos testes sem quebrar o retorno esperado.',
+        readme: 'Qual contrato a classe base garante e por que nenhuma subclasse o quebra.'
+      },
+      {
+        code: 'AL-ISP',
+        group: 'solid',
+        title: 'AL-ISP: Quebrar interfaces MFD com classes ABC',
+        part: 'Parte III (ISP)',
+        base: 'Edube PCPP1 2.2.1.6 (MFD) + módulo abc',
+        objective: 'Dividir uma interface grande em classes abstratas menores para que cada dispositivo implemente só o que usa.',
+        readme: 'Comparação antes vs. depois mostrando quais métodos desnecessários foram removidos.'
+      },
+      {
+        code: 'AL-DIP',
+        group: 'solid',
+        title: 'AL-DIP: Injetar repositório falso nos testes',
+        part: 'Parte III (DIP)',
+        base: 'RESTful APIs / File Processing (sqlite3/csv)',
+        objective: 'Receber um repositório abstrato (ABC) no __init__ para testar a regra de negócio com um fake em memória no unittest.',
+        readme: 'Explicar como o teste roda isolado em memória graças à injeção de dependência.'
+      },
+      {
+        code: 'AL-ARC',
+        group: 'arch',
+        title: 'AL-ARC: Casos de uso puros e Regra da Dependência',
+        part: 'Parte V',
+        base: 'Python puro (domain/, use_cases/, adapters/)',
+        objective: 'Criar entidade, caso de uso e repositório em memória sem que camadas internas importem nada de adapters/.',
+        readme: 'Um mini diagrama mostrando a seta de dependência apontando sempre para dentro (adapters -> use_cases -> domain).'
+      },
+      {
+        code: 'AL-DET',
+        group: 'arch',
+        title: 'AL-DET: Plugar SQLite e FastAPI sem tocar no core',
+        part: 'Parte VI',
+        base: 'Continuação direta de AL-ARC',
+        objective: 'Adicionar adaptadores SQLite e FastAPI/CLI na borda sem alterar uma linha de domain/ ou use_cases/.',
+        readme: 'Provar que a mesma suíte de testes passa com memória e SQLite sem modificar o núcleo.'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    function copyText(text, message = 'Copiado para a área de transferência!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderChallenges() {
+      const grid = document.getElementById('challenges-grid');
+      const items = activeFilter === 'all'
+        ? CHALLENGES
+        : CHALLENGES.filter(c => c.group === activeFilter);
+
+      grid.innerHTML = items.map(c => {
+        const isSolid = c.group === 'solid';
+        const badgeStyle = isSolid
+          ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border-blue-200/70 dark:border-blue-800/70'
+          : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-800/70';
+
+        return `
+          <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
+                    ${c.part}
+                  </span>
+                  <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
+                    ${c.code}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  data-copy-title="${c.title.replace(/"/g, '&quot;')}"
+                  class="copy-title-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 transition cursor-pointer"
+                >
+                  Copiar título
+                </button>
+              </div>
+
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                ${c.title}
+              </h3>
+
+              <p class="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+                Base: ${c.base}
+              </p>
+
+              <div class="mt-4 space-y-3 text-sm">
+                <div>
+                  <span class="font-semibold text-slate-800 dark:text-slate-200">Objetivo prático:</span>
+                  <p class="text-slate-600 dark:text-slate-400 leading-relaxed mt-0.5">${c.objective}</p>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-slate-100 dark:border-slate-800">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">O que escrever no README</span>
+                  <p class="text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">${c.readme}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.copy-title-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText(btn.getAttribute('data-copy-title'), 'Título copiado para o app Maratona!');
+        });
+      });
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Claro' : 'Escuro';
+    }
+
+    function initTheme() {
+      let isDark = false;
+      try {
+        const saved = localStorage.getItem('maratona_al_public_theme');
+        isDark = saved
+          ? saved === 'dark'
+          : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {}
+
+      applyTheme(isDark);
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextDark);
+        try {
+          localStorage.setItem('maratona_al_public_theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderChallenges();
+
+      // Filtros
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
+          });
+          btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-blue-600 text-white shadow-sm';
+          renderChallenges();
+        });
+      });
+
+      // Copiar descrição curta do app Maratona
+      document.getElementById('copy-desc-btn').addEventListener('click', () => {
+        copyText(APP_DESCRIPTION, 'Descrição copiada para o app Maratona!');
+      });
+
+      // Copiar blocos (estrutura de pastas e template README)
+      document.querySelectorAll('.copy-block-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (el) copyText(el.textContent, 'Bloco copiado com sucesso!');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
