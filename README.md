@@ -10,7 +10,8 @@ Leitura do livro **Arquitetura Limpa** (*Robert C. Martin*, ~432 páginas) em um
 
 - **📅 Início:** `21/12/2026`
 - **🌐 Página com regras e desafios:** [anapaula-carmelita.github.io/maratonas](https://anapaula-carmelita.github.io/maratonas/)
-- **💬 Grupo / check-ins:** [GitHub Discussions](https://github.com/anapaula-carmelita/maratonas/discussions)
+- **💬 Grupo:** [GitHub Discussions](https://github.com/anapaula-carmelita/maratonas/discussions)
+- **☑️ Check-ins** [Desafios Maratona](https://maratona.app/m/arquitetura-limpa-2027/desafios)
 - **⏱️ Ritmo sugerido:** 5 a 10 páginas de segunda a sexta (sem dobrar meta se atrasar).
 
 ### Desafios práticos
