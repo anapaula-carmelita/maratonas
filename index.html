@@ -151,7 +151,7 @@
     .hero p {
       font-size: 1.08rem;
       color: var(--text-muted);
-      max-width: 680px;
+      max-width: 700px;
       margin-bottom: 28px;
     }
 
@@ -242,7 +242,7 @@
     .section-lead {
       color: var(--text-muted);
       margin-bottom: 24px;
-      max-width: 720px;
+      max-width: 740px;
     }
 
     /* Period Highlight Banner */
@@ -353,6 +353,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .code-pill {
@@ -369,6 +377,15 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       background: var(--surface-alt);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .lab-pill {
+      font-size: 0.74rem;
+      color: var(--accent);
+      background: var(--accent-soft);
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 600;
@@ -482,8 +499,8 @@
       <h1>Leitura leve e 7 desafios práticos em Python de <em>Arquitetura Limpa</em></h1>
       <p>
         Uma maratona aberta e assíncrona para ler <strong>Arquitetura Limpa</strong> (Robert C. Martin) com folga,
-        sem pressão de grupo de chat, transformando os conceitos das Partes III, V e VI em código testado com
-        <code>unittest</code> no GitHub.
+        sem pressão de grupo de chat, conectando os conceitos das Partes III, V e VI com os
+        <strong>labs do curso PCPP1 do Edube</strong> em código testado com <code>unittest</code> no GitHub.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://maratona.app/m/arquitetura-limpa-2027" target="_blank" rel="noopener noreferrer">
@@ -512,7 +529,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">Prática</div>
-          <div class="stat-value">7 desafios Python</div>
+          <div class="stat-value">7 desafios + PCPP1</div>
         </div>
       </div>
     </section>
@@ -528,8 +545,8 @@
           <span>5 a 10 págs/dia útil (sem dobrar meta)</span>
         </div>
         <div class="period-item">
-          <strong>Espaço de troca</strong>
-          <span>Assíncrono no GitHub Discussions</span>
+          <strong>Base prática integrada</strong>
+          <span>Labs do Edube (PCPP1) + unittest</span>
         </div>
       </div>
     </section>
@@ -550,10 +567,10 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Entrega dos desafios</h3>
+          <h3>Entrega dos desafios &amp; labs do Edube (PCPP1)</h3>
           <ul>
-            <li>Código em Python com foco em clareza e desacoplamento.</li>
-            <li>Testes automatizados simples com <code>unittest</code>.</li>
+            <li>Integração opcional com os labs de OOP e APIs do curso <strong>PCPP1 (Edube / Python Institute)</strong>.</li>
+            <li>Código em Python com testes automatizados simples usando <code>unittest</code>.</li>
             <li>Mini <code>README.md</code> explicando a decisão de design tomada em cada desafio.</li>
           </ul>
         </div>
@@ -563,8 +580,9 @@
     <section id="desafios">
       <h2>Os 7 microdesafios práticos</h2>
       <p class="section-lead">
-        Cinco desafios cobrem os princípios <strong>SOLID</strong> (Parte III) e dois formam um projeto contínuo
-        passando por <strong>Casos de Uso</strong> (Parte V) e <strong>Banco/Web como Detalhes</strong> (Parte VI).
+        Cinco desafios cobrem os princípios <strong>SOLID</strong> (Parte III) — aproveitando laboratórios do
+        <strong>Edube PCPP1</strong> — e dois formam um projeto contínuo passando por <strong>Casos de Uso</strong>
+        (Parte V) e <strong>Banco/Web como Detalhes</strong> (Parte VI).
       </p>
 
       <div class="filters" role="group" aria-label="Filtrar desafios por parte do livro">
@@ -587,30 +605,39 @@
         <article class="challenge-card" data-category="solid">
           <div class="challenge-top">
             <span class="code-pill">AL-OCP</span>
-            <span class="part-pill">Parte III</span>
+            <div class="pill-group">
+              <span class="lab-pill">PCPP1 2.1.1</span>
+              <span class="part-pill">Parte III</span>
+            </div>
           </div>
           <h3>Estender TimeInterval sem alterar a base</h3>
-          <p>Adicionar novo comportamento via subclasse/extensão mantendo a classe original fechada para modificação.</p>
+          <p>Partindo dos labs <strong>2.1.1 (TimeInterval)</strong> do Edube PCPP1, adicionar novo comportamento via subclasse mantendo a classe original fechada para modificação.</p>
           <button class="copy-mini" data-copy="AL-OCP: Estender TimeInterval sem alterar a base" type="button">Copiar título curto</button>
         </article>
 
         <article class="challenge-card" data-category="solid">
           <div class="challenge-top">
             <span class="code-pill">AL-LSP</span>
-            <span class="part-pill">Parte III</span>
+            <div class="pill-group">
+              <span class="lab-pill">PCPP1 OOP</span>
+              <span class="part-pill">Parte III</span>
+            </div>
           </div>
           <h3>Trocar subclasses mantendo o contrato</h3>
-          <p>Garantir nos testes que qualquer subclasse pode substituir a classe base sem quebrar expectativas nem levantar exceções inesperadas.</p>
+          <p>Garantir nos testes que qualquer subclasse (como a extensão de <code>TimeInterval</code>) pode substituir a classe base sem quebrar expectativas nem levantar exceções inesperadas.</p>
           <button class="copy-mini" data-copy="AL-LSP: Trocar subclasses mantendo o contrato" type="button">Copiar título curto</button>
         </article>
 
         <article class="challenge-card" data-category="solid">
           <div class="challenge-top">
             <span class="code-pill">AL-ISP</span>
-            <span class="part-pill">Parte III</span>
+            <div class="pill-group">
+              <span class="lab-pill">PCPP1 2.2.1.6</span>
+              <span class="part-pill">Parte III</span>
+            </div>
           </div>
           <h3>Quebrar interfaces MFD com classes ABC</h3>
-          <p>Dividir uma interface genérica em contratos menores usando <code>abc.ABC</code> (ex.: scanner, impressora e fax) para não forçar métodos inúteis.</p>
+          <p>Baseado no lab <strong>2.2.1.6 (MFD)</strong> do Edube PCPP1: dividir uma interface genérica em contratos menores com <code>abc.ABC</code> (scanner, impressora e fax) para não forçar métodos inúteis.</p>
           <button class="copy-mini" data-copy="AL-ISP: Quebrar interfaces MFD com classes ABC" type="button">Copiar título curto</button>
         </article>
 
@@ -637,10 +664,13 @@
         <article class="challenge-card" data-category="arquitetura">
           <div class="challenge-top">
             <span class="code-pill">AL-DET</span>
-            <span class="part-pill">Parte VI</span>
+            <div class="pill-group">
+              <span class="lab-pill">PCPP1 APIs</span>
+              <span class="part-pill">Parte VI</span>
+            </div>
           </div>
           <h3>Plugar SQLite e FastAPI sem tocar no core</h3>
-          <p>Continuar o exemplo de <code>AL-ARC</code> adicionando <code>sqlite3</code> e uma rota FastAPI (ou CLI) sem alterar uma linha de <code>domain/</code> ou <code>use_cases/</code>.</p>
+          <p>Continuar o exemplo de <code>AL-ARC</code> adicionando <code>sqlite3</code> e uma rota FastAPI (ou CLI / consumo REST do PCPP1) sem alterar uma linha de <code>domain/</code> ou <code>use_cases/</code>.</p>
           <button class="copy-mini" data-copy="AL-DET: Plugar SQLite e FastAPI sem tocar no core" type="button">Copiar título curto</button>
         </article>
       </div>
@@ -657,9 +687,9 @@
         </div>
 <pre>arquitetura-limpa/
 ├── al-srp/
-├── al-ocp/
+├── al-ocp/          # baseado nos labs PCPP1 2.1.1 (TimeInterval)
 ├── al-lsp/
-├── al-isp/
+├── al-isp/          # baseado no lab PCPP1 2.2.1.6 (MFD)
 ├── al-dip/
 ├── al-arc/          # domain/, use_cases/, adapters/ (memória)
 └── al-det/          # evolução de al-arc com sqlite3 + FastAPI/CLI</pre>
@@ -673,6 +703,7 @@
 <pre id="readmeTemplate"># AL-XXX — Título do Desafio
 
 - **Parte do livro:** Parte III / V / VI
+- **Lab Edube (PCPP1):** (ex.: 2.1.1 TimeInterval, 2.2.1.6 MFD ou N/A)
 - **Objetivo:** uma frase curta explicando o princípio aplicado.
 - **Decisão de design:** o que mudou no código e por quê.
 - **Como rodar os testes:**
@@ -735,7 +766,7 @@
 
     document.getElementById('copyAppDesc').addEventListener('click', () => {
       copyText(
-        'Maratona de leitura de Arquitetura Limpa (21/12/2026 a 30/06/2027), ritmo leve de 10-15 págs/dia útil, sem dobrar meta, e 7 desafios práticos em Python (AL-SRP a AL-DET) com testes no GitHub.',
+        'Maratona de leitura de Arquitetura Limpa (21/12/2026 a 30/06/2027), 5-10 págs/dia útil, sem dobrar meta, e 7 desafios em Python (AL-SRP a AL-DET) integrando labs do Edube PCPP1.',
         'Descrição curta copiada!'
       );
     });
